@@ -425,6 +425,37 @@
             animation: fadeIn 1.5s ease-out;
             font-weight: bold;
         }
+
+        /* Hint para dispositivos móviles */
+        .swipe-hint {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(255, 107, 157, 0.9);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            z-index: 500;
+            animation: bounce 2s ease-in-out infinite;
+            display: none;
+        }
+
+        @media (max-width: 768px) {
+            .swipe-hint {
+                display: block;
+            }
+        }
+
+        @keyframes bounce {
+            0%, 100% {
+                transform: translateX(-50%) translateY(0);
+            }
+            50% {
+                transform: translateX(-50%) translateY(-10px);
+            }
+        }
     </style>
 </head>
 <body>
@@ -479,6 +510,9 @@
             </div>
         </div>
     </div>
+
+    <!-- Hint de deslizar para móvil -->
+    <div class="swipe-hint">⬇️ Desliza hacia abajo para nuevo versículo ⬇️</div>
 
     <script>
         // Base de datos de versículos con explicaciones y oraciones
@@ -637,6 +671,42 @@
                 setTimeout(() => heart.remove(), 2500);
             }
         }
+
+        // Detección de desliz hacia abajo (Swipe Down)
+        let touchStartY = 0;
+        let touchEndY = 0;
+        let hasSwipedOnce = false;
+
+        function handleGesture() {
+            const swipeDistance = touchEndY - touchStartY;
+            const minSwipeDistance = 50; // Distancia mínima para registrar el gesto
+
+            // Si es un desliz hacia abajo (Y positivo) mayor a la distancia mínima
+            if (swipeDistance > minSwipeDistance) {
+                loadNewVerse();
+                createHeartBurst();
+
+                // Ocultar hint después del primer desliz
+                if (!hasSwipedOnce) {
+                    const hint = document.querySelector('.swipe-hint');
+                    if (hint) {
+                        hint.style.opacity = '0';
+                        hint.style.pointerEvents = 'none';
+                        hint.style.transition = 'opacity 0.5s ease';
+                    }
+                    hasSwipedOnce = true;
+                }
+            }
+        }
+
+        document.addEventListener('touchstart', (e) => {
+            touchStartY = e.changedTouches[0].screenY;
+        }, false);
+
+        document.addEventListener('touchend', (e) => {
+            touchEndY = e.changedTouches[0].screenY;
+            handleGesture();
+        }, false);
 
         // Inicializar
         window.addEventListener('DOMContentLoaded', () => {
