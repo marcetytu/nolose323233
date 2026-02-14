@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>La Palabra de Dios en Tu Corazón</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            width: 100%;
+            height: 100vh;
+            background: linear-gradient(-45deg, #FF6B9D, #FFA500, #FFD700, #00D4FF, #7C3AED, #FF1493);
+            background-size: 600% 600%;
+            animation: gradientAnimation 20s ease infinite;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        @keyframes gradientAnimation {
+            0% { background-position: 0% 50%; }
+            25% { background-position: 100% 50%; }
+            50% { background-position: 50% 0%; }
+            75% { background-position: 100% 100%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Cascada de símbolos cristianos */
+        .cascada {
+            position: absolute;
+            top: -50px;
+            font-size: 3em;
+            opacity: 0.7;
+            animation: caer linear infinite;
+            pointer-events: none;
+        }
+
+        @keyframes caer {
+            0% {
+                transform: translateY(-50px) rotateZ(0deg);
+                opacity: 0.8;
+            }
+            10% {
+                opacity: 0.7;
+            }
+            90% {
+                opacity: 0.7;
+            }
+            100% {
+                transform: translateY(100vh) rotateZ(360deg);
+                opacity: 0;
+            }
+        }
+
+        .cascada1 { left: 5%; animation-duration: 8s; animation-delay: 0s; }
+        .cascada2 { left: 15%; animation-duration: 9s; animation-delay: 1s; }
+        .cascada3 { left: 25%; animation-duration: 8.5s; animation-delay: 2s; }
+        .cascada4 { left: 35%; animation-duration: 9.5s; animation-delay: 0.5s; }
+        .cascada5 { left: 45%; animation-duration: 8s; animation-delay: 1.5s; }
+        .cascada6 { left: 55%; animation-duration: 9s; animation-delay: 2.5s; }
+        .cascada7 { left: 65%; animation-duration: 8.5s; animation-delay: 0.3s; }
+        .cascada8 { left: 75%; animation-duration: 9.5s; animation-delay: 1.8s; }
+        .cascada9 { left: 85%; animation-duration: 8s; animation-delay: 2.2s; }
+        .cascada10 { left: 95%; animation-duration: 9s; animation-delay: 0.8s; }
+
+        .main-container {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Partículas de fondo */
+        .particle {
+            position: absolute;
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .particle::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(255,255,255,0.5) 0%, transparent 70%);
+            animation: particleFloat 20s infinite;
+        }
+
+        @keyframes particleFloat {
+            0% {
+                transform: translateY(0) translateX(0) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100vh) translateX(100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .content-wrapper {
+            background: rgba(255, 255, 255, 0.97);
+            border-radius: 30px;
+            padding: 50px;
+            max-width: 800px;
+            width: 90%;
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.4);
+            position: relative;
+            z-index: 10;
+            animation: slideUp 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+            border: 3px solid #FF6B9D;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(100px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .title {
+            font-size: 2.5em;
+            background: linear-gradient(135deg, #FF6B9D 0%, #7C3AED 50%, #00D4FF 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 30px;
+            text-align: center;
+            animation: fadeInScale 1s ease-out;
+            font-weight: bold;
+        }
+
+        @keyframes fadeInScale {
+            from {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .verse-container {
+            background: linear-gradient(135deg, rgba(255, 107, 157, 0.15) 0%, rgba(124, 58, 237, 0.15) 100%);
+            padding: 30px;
+            border-radius: 20px;
+            margin: 30px 0;
+            border-left: 5px solid #FF6B9D;
+            border-right: 5px solid #7C3AED;
+            animation: slideInLeft 0.8s ease-out;
+            min-height: 120px;
+            display: flex;
+            align-items: center;
+        }
+
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .verse-text {
+            font-size: 1.4em;
+            color: #333;
+            line-height: 1.8;
+            font-style: italic;
+            animation: typewriter 3s steps(100, end);
+            min-height: 80px;
+        }
+
+        @keyframes typewriter {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        .verse-reference {
+            text-align: right;
+            color: #FF6B9D;
+            font-size: 0.95em;
+            margin-top: 15px;
+            font-weight: bold;
+            animation: slideInRight 1.2s ease-out;
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .explanation-container {
+            background: linear-gradient(135deg, rgba(255, 107, 157, 0.2) 0%, rgba(255, 165, 0, 0.2) 100%);
+            padding: 25px;
+            border-radius: 15px;
+            margin: 25px 0;
+            border-left: 5px solid #FF6B9D;
+            max-height: 0;
+            overflow: hidden;
+            opacity: 0;
+            transition: all 0.5s ease;
+        }
+
+        .explanation-container.active {
+            max-height: 500px;
+            opacity: 1;
+            animation: expandDown 0.6s ease-out;
+        }
+
+        @keyframes expandDown {
+            from {
+                max-height: 0;
+                opacity: 0;
+            }
+            to {
+                max-height: 500px;
+                opacity: 1;
+            }
+        }
+
+        .explanation-title {
+            color: #FF6B9D;
+            font-size: 1.2em;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .explanation-text {
+            color: #555;
+            font-size: 1em;
+            line-height: 1.7;
+            animation: fadeIn 1s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        .prayer-container {
+            background: linear-gradient(135deg, rgba(0, 212, 255, 0.2) 0%, rgba(124, 58, 237, 0.2) 100%);
+            padding: 25px;
+            border-radius: 15px;
+            margin: 25px 0;
+            border-left: 5px solid #00D4FF;
+            max-height: 0;
+            overflow: hidden;
+            opacity: 0;
+            transition: all 0.5s ease;
+        }
+
+        .prayer-container.active {
+            max-height: 600px;
+            opacity: 1;
+            animation: expandDown 0.6s ease-out;
+        }
+
+        .prayer-title {
+            color: #00D4FF;
+            font-size: 1.2em;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .prayer-text {
+            color: #555;
+            font-size: 0.95em;
+            line-height: 1.9;
+            font-style: italic;
+            animation: fadeIn 1s ease-out;
+        }
+
+        .buttons-container {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .btn {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .btn:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #FF6B9D 0%, #FF1493 100%);
+            color: white;
+            animation: slideInUp 0.8s ease-out 0.2s both;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(255, 107, 157, 0.6);
+        }
+
+        .btn-secondary {
+            background: linear-gradient(135deg, #7C3AED 0%, #6366F1 100%);
+            color: white;
+            animation: slideInUp 0.8s ease-out 0.3s both;
+        }
+
+        .btn-secondary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(124, 58, 237, 0.6);
+        }
+
+        .btn-tertiary {
+            background: linear-gradient(135deg, #00D4FF 0%, #00B4D8 100%);
+            color: white;
+            animation: slideInUp 0.8s ease-out 0.4s both;
+        }
+
+        .btn-tertiary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(0, 212, 255, 0.6);
+        }
+
+        .pulse-icon {
+            display: inline-block;
+            margin-right: 8px;
+            animation: pulse 1.5s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.2);
+            }
+        }
+
+        .heart-animation {
+            position: fixed;
+            font-size: 2em;
+            pointer-events: none;
+            z-index: 1000;
+            filter: drop-shadow(0 0 8px rgba(255, 107, 157, 0.8));
+        }
+
+        @keyframes floatUp {
+            0% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(-100px) scale(0.5) rotateZ(360deg);
+            }
+        }
+
+        .status-bar {
+            text-align: center;
+            background: linear-gradient(135deg, #FF6B9D 0%, #7C3AED 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-size: 0.9em;
+            margin-top: 20px;
+            animation: fadeIn 1.5s ease-out;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="main-container">
+        <!-- Cascada de símbolos cristianos -->
+        <div class="cascada cascada1">📖</div>
+        <div class="cascada cascada2">✝️</div>
+        <div class="cascada cascada3">📖</div>
+        <div class="cascada cascada4">🕊️</div>
+        <div class="cascada cascada5">📖</div>
+        <div class="cascada cascada6">✝️</div>
+        <div class="cascada cascada7">❤️</div>
+        <div class="cascada cascada8">📖</div>
+        <div class="cascada cascada9">🙏</div>
+        <div class="cascada cascada10">✝️</div>
+
+        <!-- Contenido principal -->
+        <div class="content-wrapper">
+            <h1 class="title">✨ La Palabra de Dios ✨</h1>
+
+            <div class="verse-container">
+                <div>
+                    <div class="verse-text" id="verseText">Cargando versículo...</div>
+                    <div class="verse-reference" id="verseReference">Biblia</div>
+                </div>
+            </div>
+
+            <div class="explanation-container" id="explanationContainer">
+                <div class="explanation-title">📖 Explicación:</div>
+                <div class="explanation-text" id="explanationText"></div>
+            </div>
+
+            <div class="prayer-container" id="prayerContainer">
+                <div class="prayer-title">🙏 Oración para ti:</div>
+                <div class="prayer-text" id="prayerText"></div>
+            </div>
+
+            <div class="buttons-container">
+                <button class="btn btn-primary" onclick="toggleExplanation()">
+                    <span class="pulse-icon">💡</span>Explícame
+                </button>
+                <button class="btn btn-secondary" onclick="togglePrayer()">
+                    <span class="pulse-icon">🙏</span>Mi Oración
+                </button>
+                <button class="btn btn-tertiary" onclick="loadNewVerse()">
+                    <span class="pulse-icon">✨</span>Nuevo Versículo
+                </button>
+            </div>
+
+            <div class="status-bar" id="statusBar">
+                Descubre la palabra de Dios para tu vida hoy
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Base de datos de versículos con explicaciones y oraciones
+        const versesDatabase = [
+            {
+                verse: '"No tengas miedo, que yo estoy contigo; no desmayes, que yo soy tu Dios. Te fortaleceré y te ayudaré; te sostendré con la diestra de mi justicia."',
+                reference: 'Isaías 41:10',
+                category: 'Miedo y Ansiedad',
+                explanation: 'Este versículo nos recuerda que en nuestros momentos de mayor incertidumbre y miedo, Dios no nos abandona. Su promesa de estar con nosotros y fortalecernos es constante. No se trata simplemente de estar presente, sino de sostener activamente nuestras vidas con poder divino.',
+                prayer: 'Queridísimo Padre Celestial,\n\nEn este día, reconozco que a menudo permitimos que el miedo nos paralice. Te pido que renueves mi confianza en tu presencia constante. Ayúdame a recordar que tú estás conmigo en cada paso, en cada noche oscura y en cada momento de dudas. Señor Jesús, tú conoces nuestras aflicciones y las soportaste por nosotros.\n\nDame la fortaleza de los héroes de la fe, la paz que sobrepasa todo entendimiento y la seguridad de saber que nada me puede separar de tu amor eterno.\n\nAmen. 💪✨'
+            },
+            {
+                verse: '"Porque Dios tanto amó al mundo, que ha dado a su Hijo unigénito, para que todo aquel que en él cree, no se pierda, mas tenga vida eterna."',
+                reference: 'Juan 3:16',
+                category: 'Amor y Salvación',
+                explanation: 'Este es el versículo más citado de la Biblia y encapsula el corazón del mensaje cristiano. El acto supremo de amor de Dios fue enviar a Jesús para nuestra redención. No se trata de un acto obligado, sino de un regalo gratuito ofrecido a toda la humanidad.',
+                prayer: 'Amado Dios de amor infinito,\n\nTe doy gracias por mostrar tu amor de manera tan tangible y profunda. El sacrificio de Jesús en la cruz es la manifestación más pura del amor que jamás ha existido. Te pido que este amor inunde mi corazón y transforme mi manera de vivir.\n\nQue pueda amar a otros como Tú nos amaste, con generosidad inagotable y perdón incondicional. Que mi vida sea un reflejo de tu amor redentor.\n\nAmen. 💗🕊️'
+            },
+            {
+                verse: '"Confía en el Señor de todo tu corazón, y no en tu propia inteligencia. Reconócelo en todos tus caminos, y él allanará tus sendas."',
+                reference: 'Proverbios 3:5-6',
+                category: 'Paz y Dirección',
+                explanation: 'La sabiduría antigua nos enseña que la confianza total en Dios requiere soltar nuestro control y nuestra necesidad constante de entender todo. Cuando depositamos nuestra dirección en Él, nos abre caminos que nuestras limitadas mentes no podrían haber imaginado.',
+                prayer: 'Señor Sabio y Omnisciente,\n\nConfieso que frecuentemente intento resolver mis problemas con mi propia inteligencia, olvidando que tú ves el panorama completo. Te pido sabiduría para reconocer que mis planes muchas veces caen cortos de tu perfecto propósito.\n\nAyúdame a soltar el control, a confiar plenamente en tu dirección divina, y a caminar por los senderos que tú preparaste para mí. Que pueda experimentar la paz que viene de una confianza absolutamente rendida a ti.\n\nAmen. 🛤️✨'
+            },
+            {
+                verse: '"Venid a mí todos los que estáis trabajados y cargados, y yo os haré descansar."',
+                reference: 'Mateo 11:28',
+                category: 'Descanso y Paz',
+                explanation: 'Jesús ofrece un descanso que no es meramente físico, sino emocional y espiritual. Es una invitación a soltar las cargas que llevamos y encontrar paz en su presencia. Este descanso es para todos, sin importar cuán pesada sea nuestra carga.',
+                prayer: 'Oh Jesús, mi Salvador y Descanso,\n\nEstoy cansado. Cansado de luchar, de preocuparme, de llevar pesos que no debería cargar. Tu invitación es tan hermosa y tan necesaria. Te pido que me enseñes a dejar mis cargas a tus pies.\n\nQuiero experimentar ese descanso profundo que solo tú puedes dar, ese descanso que es más que dormir, es paz en el alma. Ayúdame a creer que merezco este descanso contigo.\n\nAmen. 😴💙'
+            },
+            {
+                verse: '"Porque la vida eterna es que te conozcan a ti, el único Dios verdadero, y a Jesucristo, a quien has enviado."',
+                reference: 'Juan 17:3',
+                category: 'Propósito de Vida',
+                explanation: 'Esta revelación de Jesús define claramente el propósito de la vida eterna: conocer a Dios intimamente. No es es sobre ubicaciones u harps dorados, sino sobre una relación profunda y transformadora con nuestro Creador.',
+                prayer: 'Dios Eterno y Perfecto,\n\nHoy reconozco que la verdadera vida no está en acumular posesiones ni logros, sino en la profundidad de mi relación contigo. Te pido que cada día me acerque más a conocerte verdaderamente.\n\nQue pueda verte no como un juez lejano, sino como un Padre amoroso. Que conozca a Jesús no solo como Salvador, sino como amigo, hermano y guía. Transforma mi vida mundana en un encuentro diario contigo.\n\nAmen. 🔥❤️'
+            },
+            {
+                verse: '"Echa toda tu ansiedad sobre él, porque él tiene cuidado de ti."',
+                reference: '1 Pedro 5:7',
+                category: 'Ansiedad y Preocupación',
+                explanation: 'La acción de \"echar\" implica un acto decisivo de soltar. Dios no solo nos promete que nos escucha, sino que literalmente se preocupa por nosotros. Nuestra ansiedad es importante para Él porque nosotros somos importantes.',
+                prayer: 'Mi Dios que cuidas de mí,\n\nTe traigo cada pensamiento ansioso, cada preocupación nocturna, cada \"¿y si?\" que atormenta mi mente. Te pido que recibas estas cargas que han sido demasiado pesadas para llevar.\n\nQuiero creer completamente que tú tienes cuidado de mí, que ningún detalle es demasiado pequeño para tu atención divina. Reemplaza mi ansiedad con tu paz perfecta.\n\nAmen. 🕊️✨'
+            },
+            {
+                verse: '"A todos nos vino la desobediencia, pero él en su amor y bondad, nos dio la oportunidad de nuevos comienzos."',
+                reference: 'Efesios 2:4-5',
+                category: 'Perdón y Segunda Oportunidad',
+                explanation: 'Aunque hemos todos fallado y cometido errores, la naturaleza de Dios es la compasión y la redención. Cada día ofrecemos nuevos comienzos, nuevas oportunidades para acercarnos a Él y cambiar nuestras vidas.',
+                prayer: 'Padre de la Misericordia,\n\nLlevo en mi corazón el peso de mis errores pasados, las oportunidades desperdiciadas y las decisiones que lamento. Pero hoy vengo con humildad a reconocer tu misericordia infinita.\n\nGracias por no cerrarme la puerta, por ofrecer nuevo comienzo tras nuevo comienzo. Ayúdame a aprender de mis caídas y a seguir adelante con renovada determinación, sabiendo que tu amor siempre me acoge.\n\nAmen. 🌅💝'
+            },
+            {
+                verse: '"No es que haya alcanzado ya la perfección; sino que prosigo, por ver si logro asir aquello para lo cual fui asido por Cristo Jesús."',
+                reference: 'Filipenses 3:12',
+                category: 'Crecimiento y Perseverancia',
+                explanation: 'Pablo reconoce que la vida espiritual es un viaje continuo, no un destino. La perfección no es el objetivo, sino el progreso constante. Estamos siendo transformados continuamente por Dios mediante Jesucristo.',
+                prayer: 'Señor Transformador,\n\nA veces me desanimo porque no soy quien quiero ser, porque cometo los mismos errores una y otra vez. Pero tu palabra me recuerda que esto es un proceso de crecimiento continuo.\n\nAyúdame a apreciar mi propio viaje, a celebrar pequeños avances y a no desesperar en las caídas. Sé mi fuerza en la perseverancia y guíame constantemente hacia una vida más semejante a Jesús.\n\nAmen. 🚀💪'
+            },
+            {
+                verse: '"Y sabemos que para los que aman a Dios, todas las cosas cooperan para bien, esto es, para los que conforme a su propósito han sido llamados."',
+                reference: 'Romanos 8:28',
+                category: 'Sufrimiento y Propósito',
+                explanation: 'Este versículo no significa que todo es bueno, sino que Dios puede transformar incluso lo malo en bien. Para quienes le aman, incluso las dificultades se convierten en oportunidades de crecimiento y acercamiento a Él.',
+                prayer: 'Dios de Propósito Eterno,\n\nNo entiendo por qué sufro, por qué debo pasar por estos valles oscuros. Pero te pido que me ayudes a creer que incluso mis pruebas tienen un significado en tu plan perfecto.\n\nTransforma mi dolor en crecimiento, mi sufrimiento en sabiduría, mis derrotas en victorias espirituales. Ayúdame a confiar que incluso en las circunstancias más difíciles, tú trabajas para mi bien.\n\nAmen. 🌈💎'
+            }
+        ];
+
+        let currentVerse = null;
+
+        // Crear cascada continua de símbolos cristianos
+        function createContinuousCascade() {
+            const symbols = ['📖', '✝️', '🕊️', '❤️', '🙏', '💒', '⛪', '📿'];
+            const mainContainer = document.querySelector('.main-container');
+
+            setInterval(() => {
+                const cascada = document.createElement('div');
+                cascada.className = 'cascada';
+                cascada.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+                cascada.style.left = Math.random() * 100 + '%';
+                cascada.style.animationDuration = (7 + Math.random() * 3) + 's';
+                cascada.style.animationDelay = '0s';
+
+                mainContainer.appendChild(cascada);
+
+                setTimeout(() => cascada.remove(), 10000);
+            }, 200);
+        }
+
+        // Crear partículas de fondo
+        function createParticles() {
+            // Cascada inicial de elementos
+            createContinuousCascade();
+        }
+
+        // Cargar un versículo aleatorio
+        function loadNewVerse() {
+            currentVerse = versesDatabase[Math.floor(Math.random() * versesDatabase.length)];
+            
+            document.getElementById('verseText').textContent = currentVerse.verse;
+            document.getElementById('verseReference').textContent = `~ ${currentVerse.reference} • ${currentVerse.category}`;
+            
+            // Cerrar las secciones expandidas
+            document.getElementById('explanationContainer').classList.remove('active');
+            document.getElementById('prayerContainer').classList.remove('active');
+            
+            // Crear efecto de corazones flotantes
+            createHeartBurst();
+            
+            // Actualizar status bar
+            document.getElementById('statusBar').textContent = `Categoría: ${currentVerse.category}`;
+        }
+
+        // Alternar explicación
+        function toggleExplanation() {
+            const container = document.getElementById('explanationContainer');
+            
+            if (!container.classList.contains('active')) {
+                document.getElementById('explanationText').textContent = currentVerse.explanation;
+                container.classList.add('active');
+                createHeartBurst();
+            } else {
+                container.classList.remove('active');
+            }
+        }
+
+        // Alternar oración
+        function togglePrayer() {
+            const container = document.getElementById('prayerContainer');
+            
+            if (!container.classList.contains('active')) {
+                document.getElementById('prayerText').textContent = currentVerse.prayer;
+                container.classList.add('active');
+                createHeartBurst();
+            } else {
+                container.classList.remove('active');
+            }
+        }
+
+        // Crear explosión de corazones
+        function createHeartBurst() {
+            const emotions = ['❤️', '💕', '💖', '💗', '✨', '🙏', '💫', '🕊️'];
+            
+            for (let i = 0; i < 12; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'heart-animation';
+                heart.textContent = emotions[Math.floor(Math.random() * emotions.length)];
+                heart.style.left = Math.random() * 100 + '%';
+                heart.style.top = Math.random() * 100 + '%';
+                heart.style.fontSize = (1 + Math.random() * 2) + 'em';
+                heart.style.animation = `floatUp ${1 + Math.random() * 1.5}s ease-out forwards`;
+                
+                document.body.appendChild(heart);
+                
+                setTimeout(() => heart.remove(), 2500);
+            }
+        }
+
+        // Inicializar
+        window.addEventListener('DOMContentLoaded', () => {
+            createParticles();
+            loadNewVerse();
+        });
+    </script>
+</body>
+</html>
